@@ -3,8 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>joet.uk</title>
+<title>Joe Tomkins · joet.uk</title>
 <meta name="description" content="Joe Tomkins. Photography, travel and a weather rivalry.">
+<link rel="canonical" href="https://joet.uk/">
+<meta name="theme-color" content="#173a2e">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joet.uk/">
+<meta property="og:site_name" content="joet.uk">
+<meta property="og:title" content="Joe Tomkins">
+<meta property="og:description" content="Photography, travel and a weather rivalry.">
+<meta property="og:image" content="https://joet.uk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="hello. Joe Tomkins on a dark green background">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%A4%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +28,7 @@
 
 :root {
   --ink: #15171a;
-  --ink-soft: #5d636b;
+  --ink-soft: #464c53;
   --paper: #f6f7f8;
   --wash: 88%;
   --wash-s: 55%;
@@ -25,7 +37,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --ink: #eef0f2;
-    --ink-soft: #9aa1a9;
+    --ink-soft: #c4cad0;
     --paper: #0f1113;
     --wash: 16%;
     --wash-s: 45%;
@@ -84,24 +96,37 @@ h1 {
   letter-spacing: -0.05em;
   line-height: .9;
 }
-.sub { color: var(--ink-soft); font-size: 1rem; }
-nav { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; }
+h1 { margin-bottom: -.4rem; }
+.sub { color: var(--ink-soft); font-size: clamp(1rem, 2.2vw, 1.15rem); line-height: 1.5; }
+.sub strong { color: var(--ink); font-weight: 500; }
+nav { display: flex; gap: clamp(1.25rem, 4vw, 2.75rem); flex-wrap: wrap; justify-content: center; align-items: baseline; margin-top: .4rem; }
 nav a {
-  color: var(--ink); text-decoration: none; font-weight: 500; font-size: 1rem;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-  padding-bottom: 3px;
+  display: inline-flex; align-items: center; gap: .4em;
+  color: var(--ink); text-decoration: none; font-weight: 500; font-size: clamp(1.1rem, 2.4vw, 1.3rem);
+  /* a faint resting underline, drawn in full on hover */
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat,
+    linear-gradient(color-mix(in srgb, currentColor 28%, transparent), color-mix(in srgb, currentColor 28%, transparent)) 0 100% / 100% 1.5px no-repeat;
+  padding: 4px 1px 5px;
   transition: background-size .35s ease;
 }
-nav a:hover, nav a:focus-visible { background-size: 100% 1px; outline: none; }
+nav a[hidden] { display: none; }
+nav a:hover, nav a:focus-visible { background-size: 100% 1.5px, 100% 1.5px; outline: none; }
 nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+nav svg { width: .8em; height: .8em; flex: none; opacity: .7; transition: transform .25s ease, opacity .25s ease; }
+nav a:hover svg, nav a:focus-visible svg { opacity: 1; }
+nav a.ext:hover svg, nav a.ext:focus-visible svg { transform: translate(2px, -2px); }
 
 /* Password field for the blog link */
-#gate { display: inline-block; }
+#gate { display: inline-flex; align-items: center; gap: .4em; }
 #gate[hidden] { display: none; }
+#gate svg { color: var(--ink-soft); }
 #pw {
-  font: inherit; font-size: 1rem; color: var(--ink); background: transparent;
-  border: 0; border-bottom: 1px solid var(--ink-soft); border-radius: 0;
-  width: 9rem; padding: 0 0 3px; text-align: center; outline: none;
+  font: inherit; font-size: clamp(1.1rem, 2.4vw, 1.3rem); color: var(--ink); background: transparent;
+  border: 0; border-bottom: 1.5px solid var(--ink-soft); border-radius: 0;
+  width: 9rem; padding: 4px 0 5px; text-align: center; outline: none;
+  /* a plain text box that shows dots, so password managers leave it alone */
+  -webkit-text-security: disc; text-security: disc;
 }
 #pw:focus { border-bottom-color: var(--ink); }
 #pw::placeholder { color: var(--ink-soft); }
@@ -118,7 +143,18 @@ button.temp {
 }
 button.temp:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
 .clock { font-size: .9rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.verdict { color: var(--ink-soft); font-size: .95rem; min-height: 1.4em; }
+/* "tap for °F" hint: shows on hover/focus, always on touch screens */
+.hint { font-size: .8rem; color: var(--ink-soft); opacity: 0; transition: opacity .25s ease; margin-top: .15rem; }
+.half:hover .hint, .half:focus-within .hint { opacity: 1; }
+@media (hover: none) { .hint { opacity: .85; } }
+
+/* The comparison sits down with the weather, between the two cities */
+.verdict {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(clamp(20px, 4vw, 56px) + env(safe-area-inset-bottom, 0px));
+  color: var(--ink-soft); font-size: .95rem; min-height: 1.4em; white-space: nowrap;
+  pointer-events: none;
+}
 
 /* One load moment: the page eases in */
 .halves, main { animation: in 1.2s ease both; }
@@ -135,6 +171,8 @@ button.temp:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; 
   h1 { font-size: clamp(4rem, 22vw, 7rem); }
   button.temp { font-size: clamp(2rem, 11vw, 3rem); }
   .city, .clock { font-size: .85rem; }
+  /* not enough room between the corners, so lift it above them */
+  .verdict { bottom: calc(150px + env(safe-area-inset-bottom, 0px)); font-size: .9rem; }
 }
 </style>
 </head>
@@ -144,15 +182,17 @@ button.temp:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; 
   <section class="half" id="cam" aria-label="Cambridge weather">
     <div>
       <div class="city">Cambridge</div>
-      <button class="temp" data-unit-toggle aria-label="Cambridge temperature, tap to change units">--</button>
+      <button class="temp" data-unit-toggle aria-label="Cambridge temperature, tap to change units" title="Tap to switch °C / °F">--</button>
       <div class="clock" id="cam-clock"></div>
+      <div class="hint" aria-hidden="true"></div>
     </div>
   </section>
   <section class="half right" id="dal" aria-label="Dallas weather">
     <div>
       <div class="city">Dallas</div>
-      <button class="temp" data-unit-toggle aria-label="Dallas temperature, tap to change units">--</button>
+      <button class="temp" data-unit-toggle aria-label="Dallas temperature, tap to change units" title="Tap to switch °C / °F">--</button>
       <div class="clock" id="dal-clock"></div>
+      <div class="hint" aria-hidden="true"></div>
     </div>
   </section>
 </div>
@@ -160,12 +200,12 @@ button.temp:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; 
 
 <main>
   <h1>hello.</h1>
-  <p class="sub">have a look around</p>
+  <p class="sub">i'm <strong>joe tomkins</strong>. photography, travel and a weather rivalry.</p>
   <nav>
-    <a href="#" id="blog" role="button">blog</a>
-    <form id="gate" hidden autocomplete="off"><input id="pw" type="password" placeholder="password" aria-label="Blog password" autocomplete="off"></form>
-    <a href="https://www.youtube.com/@importedlens">youtube</a>
-    <a href="https://instagram.com/importedlens">instagram</a>
+    <a href="#" id="blog" role="button" title="Password protected" aria-label="blog (password protected)">blog<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></a>
+    <form id="gate" hidden autocomplete="off"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><input id="pw" type="text" name="blog-gate" placeholder="password" aria-label="Blog password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore="true" data-form-type="other"></form>
+    <a class="ext" href="https://www.youtube.com/@importedlens" target="_blank" rel="noopener">youtube<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+    <a class="ext" href="https://instagram.com/importedlens" target="_blank" rel="noopener">instagram<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
   </nav>
   <p class="verdict" id="verdict" aria-live="polite"></p>
 </main>
@@ -208,6 +248,11 @@ button.temp:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; 
     if (Math.round(d) === 0) { el.textContent = "Dead level."; return; }
     el.textContent = (b > a ? "Dallas" : "Cambridge") + " is " + diff + u + " warmer.";
   }
+  function hints() {
+    document.querySelectorAll(".hint").forEach(function (h) {
+      h.textContent = "tap for °" + (useF ? "C" : "F");
+    });
+  }
   function render(key, animate) {
     var city = cities[key]; if (city.c == null) return;
     halves.style.setProperty(city.prop, hueFor(city.c));
@@ -234,9 +279,10 @@ button.temp:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; 
     b.addEventListener("click", function () {
       useF = !useF;
       try { localStorage.setItem("unit", useF ? "F" : "C"); } catch (e) {}
-      render("cam", false); render("dal", false); verdict();
+      render("cam", false); render("dal", false); verdict(); hints();
     });
   });
+  hints();
 
   var glow = document.getElementById("glow");
   window.addEventListener("pointermove", function (e) {
