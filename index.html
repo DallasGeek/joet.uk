@@ -313,7 +313,7 @@ button.temp:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; 
     e.preventDefault();
     if (!window.crypto || !crypto.subtle) { pw.value = ""; pw.placeholder = "unavailable"; return; }
     sha256(pw.value.trim()).then(function (h) {
-      if (h === HASH) { window.location.href = "https://importedlens.com"; return; }
+      if (h === HASH) { window.location.href = "https://joet.uk/blog/"; return; }
       pw.value = ""; pw.placeholder = "try again";
       pw.classList.remove("bad"); void pw.offsetWidth; pw.classList.add("bad");
     });
