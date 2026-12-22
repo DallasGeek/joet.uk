@@ -95,3 +95,5 @@
 /* Quiet links to the photographer’s social channels. */
 .footer-social{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:350;white-space:nowrap}.footer-social a{text-decoration-color:transparent;transition:text-decoration-color .18s}.footer-social a:hover,.footer-social a:focus-visible{text-decoration-color:currentColor}
 @media(max-width:650px){.footer-social{order:1}.footer .ai-credit{flex-basis:100%;order:2;text-align:left}}
+
+.ai-credit{text-wrap:balance}
