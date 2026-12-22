@@ -39,3 +39,23 @@ new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{que
 
 /* Consistent human credit on existing articles. */
 (()=>{const c=document.querySelector("footer.wrap.footer .ai-credit");if(c&&c.textContent.trim()==="Website built with a little AI. Photographs made by a very real human.")c.textContent="Site built with AI. Photos shot by a human."})();
+
+/* Private notes for the photographer, not public comments. */
+(()=>{
+ const path=location.pathname.replace(/^\//,"").replace(/\/index\.html$/,"").replace(/\/$/,"")+"/index.html";
+ if(!/^blog\/\d{4}\/\d{2}\/\d{2}\/[a-z0-9][a-z0-9-]*\/index\.html$/.test(path))return;
+ const main=document.querySelector("main");if(!main||main.querySelector(".reader-feedback"))return;
+ const details=document.createElement("details");details.className="reader-feedback";
+ details.innerHTML='<summary>Leave me a note</summary><form class="reader-note-form"><p>Your note goes privately to Joe and won’t appear on the blog.</p><label for="reader-name">Your name <span>(optional)</span></label><input id="reader-name" name="name" type="text" maxlength="80" autocomplete="given-name"><label for="reader-message">Your note</label><textarea id="reader-message" name="message" rows="4" required minlength="2" maxlength="1500"></textarea><div class="reader-note-trap" aria-hidden="true"><label for="reader-website">Leave this empty</label><input id="reader-website" name="website" tabindex="-1" autocomplete="off"></div><div class="reader-note-actions"><button type="submit">Send note</button><span role="status" aria-live="polite"></span></div></form>';
+ const form=details.querySelector("form"), button=form.querySelector("button"),status=form.querySelector("[role=status]");
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();if(button.disabled)return;
+  const data={post:path,name:form.elements.name.value.trim(),message:form.elements.message.value.trim(),website:form.elements.website.value};
+  if(data.message.length<2){status.textContent="Please write a note first.";return}
+  button.disabled=true;status.textContent="Sending…";
+  try{const r=await fetch("https://writer.joet.uk/api/reader-note",{method:"POST",mode:"cors",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const result=await r.json();if(!r.ok||!result.ok)throw Error(result.error||"Couldn’t send the note.");form.reset();status.textContent="Thank you. Your note has been sent privately."}
+  catch(e){status.textContent=e.message==="Failed to fetch"?"Couldn't send your note just now. Please try again.":e.message}
+  finally{button.disabled=false}
+ });
+ const nav=main.querySelector(".adjacent-posts");if(nav)main.insertBefore(details,nav);else main.append(details);
+})();

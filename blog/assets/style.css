@@ -97,3 +97,20 @@
 @media(max-width:650px){.footer-social{order:1}.footer .ai-credit{flex-basis:100%;order:2;text-align:left}}
 
 .ai-credit{text-wrap:balance}
+
+/* A quiet, private note to the photographer. */
+.reader-feedback{box-sizing:border-box;width:min(760px,calc(100% - 40px));margin:18px auto 44px;padding:16px 0;border-top:1px solid var(--line);color:var(--muted)}
+.reader-feedback summary{width:fit-content;cursor:pointer;font:400 14px/1.6 var(--sans);color:var(--ink);padding:4px 0}
+.reader-feedback summary:hover{text-decoration:underline;text-underline-offset:4px}
+.reader-note-form{margin:12px 0 0;max-width:540px}
+.reader-note-form p{font:350 13px/1.6 var(--sans);margin:0 0 18px}
+.reader-note-form label{display:block;margin:12px 0 5px;font:400 13px/1.6 var(--sans);color:var(--ink)}
+.reader-note-form label span{color:var(--muted);font-weight:350}
+.reader-note-form input,.reader-note-form textarea{box-sizing:border-box;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:4px;font:350 16px/1.6 var(--sans);color:var(--ink);padding:9px 12px}
+.reader-note-form textarea{resize:vertical;min-height:110px}
+.reader-note-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:12px}
+.reader-note-actions button{border:0;border-radius:4px;padding:9px 15px;font:400 13px/1.4 var(--sans);background:var(--ink);color:var(--paper);cursor:pointer}
+.reader-note-actions button:disabled{opacity:.5;cursor:wait}
+.reader-note-actions span{font:350 12px/1.6 var(--sans);color:var(--muted)}
+.reader-note-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(max-width:700px){.reader-feedback{margin:12px auto 26px}}
