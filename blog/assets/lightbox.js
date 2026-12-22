@@ -33,3 +33,6 @@ function prepare(){
 prepare();let queued=false;
 new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;prepare()})}}).observe(document.body,{childList:true,subtree:true});
 })();
+
+/* Add links on existing articles without rewriting their saved content. */
+(()=>{const f=document.querySelector("footer.wrap.footer");if(!f||f.querySelector(".footer-social"))return;const n=document.createElement("nav");n.className="footer-social";n.setAttribute("aria-label","Social media");const link=(label,url)=>{const a=document.createElement("a");a.textContent=label;a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a};const dot=document.createElement("span");dot.textContent=" · ";dot.setAttribute("aria-hidden","true");n.append(link("Instagram","https://instagram.com/importedlens"),dot,link("YouTube","https://www.youtube.com/@importedlens"));const credit=f.querySelector(".ai-credit");if(credit)f.insertBefore(n,credit);else f.append(n)})();

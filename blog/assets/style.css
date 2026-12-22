@@ -91,3 +91,7 @@
 .photo-feature main>.photoessay{padding-top:0;padding-bottom:32px}
 .photo-feature main>.photoessay>figure{margin:16px 0 12px}
 @media(max-width:700px){.photo-feature main>.prose{padding-top:6px;padding-bottom:7px}.photo-feature main>.photoessay{padding-bottom:20px}.photo-feature main>.photoessay>figure{margin:10px 0 4px}}
+
+/* Quiet links to the photographer’s social channels. */
+.footer-social{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:350;white-space:nowrap}.footer-social a{text-decoration-color:transparent;transition:text-decoration-color .18s}.footer-social a:hover,.footer-social a:focus-visible{text-decoration-color:currentColor}
+@media(max-width:650px){.footer-social{order:1}.footer .ai-credit{flex-basis:100%;order:2;text-align:left}}
