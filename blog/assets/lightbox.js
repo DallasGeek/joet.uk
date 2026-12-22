@@ -27,7 +27,7 @@ function open(button){if(!dialog)init();list=[...document.querySelectorAll(".pho
 function prepare(){
  for(const img of document.querySelectorAll(selector)){
   if(img.dataset.viewerReady||img.closest("a,button,.photo-lightbox"))continue;
-  img.dataset.viewerReady="true";const b=make("button","photo-zoom");b.type="button";b.setAttribute("aria-label",img.alt?"Enlarge photograph: "+img.alt:"Enlarge photograph");img.before(b);b.append(img);b.addEventListener("click",()=>open(b));
+  img.dataset.viewerReady="true";const b=make("a","photo-zoom");b.href=img.currentSrc||img.src;b.setAttribute("aria-label",img.alt?"Enlarge photograph: "+img.alt:"Enlarge photograph");img.before(b);b.append(img);b.addEventListener("click",e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();open(b)});
  }
 }
 prepare();let queued=false;
