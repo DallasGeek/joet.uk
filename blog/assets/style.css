@@ -85,3 +85,9 @@
 .lightbox-caption{margin:0;padding:14px 20px 22px;max-height:24vh;overflow:auto;text-align:center;color:#ddd;font:350 14px/1.5 var(--sans)}
 .lightbox-caption[hidden]{display:none}
 @media(max-width:600px){.lightbox-bar{padding:4px 8px}.lightbox-stage{padding:0 8px}.lightbox-caption{font-size:13px;padding:10px 16px 16px}}
+
+/* Tighten photo-feature section rhythm without changing column widths. */
+.photo-feature main>.prose{padding-top:6px;padding-bottom:20px}
+.photo-feature main>.photoessay{padding-top:0;padding-bottom:32px}
+.photo-feature main>.photoessay>figure{margin:16px 0 12px}
+@media(max-width:700px){.photo-feature main>.prose{padding-top:6px;padding-bottom:7px}.photo-feature main>.photoessay{padding-bottom:20px}.photo-feature main>.photoessay>figure{margin:10px 0 4px}}
