@@ -59,3 +59,21 @@ new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{que
  });
  const nav=main.querySelector(".adjacent-posts");if(nav)main.insertBefore(details,nav);else main.append(details);
 })();
+
+/* Navigation thumbnails must load reliably even after fast scrolling in Safari. */
+(()=>{
+ for(const img of document.querySelectorAll(".adjacent-posts .adjacent-thumb img")){
+  const original=new URL(img.getAttribute("src")||"",document.baseURI);
+  if(original.origin!==location.origin||!original.pathname.startsWith("/blog/assets/"))continue;
+  let attempts=0;
+  const retry=()=>{
+   if(attempts===0){attempts++;const fresh=new URL(original);fresh.searchParams.set("nav-thumb-retry","1");img.src=fresh.href;return}
+   img.removeEventListener("error",retry);
+   // Keep the existing logo placeholder style if the photograph cannot load.
+   if(!img.closest(".no-photo")){const placeholder=document.createElement("span");placeholder.className="no-photo";placeholder.setAttribute("aria-hidden","true");img.before(placeholder);placeholder.append(img);img.src="/blog/assets/imported-lens-icon.png"}
+  };
+  img.addEventListener("error",retry);
+  img.loading="eager";img.decoding="auto";
+  if(img.complete&&!img.naturalWidth)retry();
+ }
+})();
