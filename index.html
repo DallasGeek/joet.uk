@@ -51,14 +51,14 @@ nav a:hover svg, nav a:focus-visible svg { opacity: 1; }
 nav a.ext:hover svg, nav a.ext:focus-visible svg { transform: translate(2px, -2px); }
 
 /* Password field for the blog link */
-#gate { display: inline-flex; align-items: center; gap: .4em; position: relative; }
-#gate-hint { position: absolute; top: 100%; left: 0; width: 100%; margin-top: .35rem; text-align: center; font-size: .72rem; line-height: 1.35; color: var(--ink-soft); pointer-events: none; }
+#gate { --field-width: 9rem; display: inline-flex; align-items: center; gap: .4em; position: relative; padding-top: 1.15rem; }
+#gate-hint { position: absolute; top: 0; right: 0; width: var(--field-width); white-space: nowrap; text-align: center; font-size: .72rem; line-height: 1.35; color: var(--ink-soft); pointer-events: none; }
 #gate[hidden] { display: none; }
 #gate svg { color: var(--ink-soft); }
 #pw {
   font: inherit; font-size: clamp(1.1rem, 2.4vw, 1.3rem); color: var(--ink); background: transparent;
   border: 0; border-bottom: 1.5px solid var(--ink-soft); border-radius: 0;
-  width: 9rem; padding: 4px 0 5px; text-align: center; outline: none;
+  width: var(--field-width); padding: 4px 0 5px; text-align: center; outline: none;
   /* a plain text box that shows dots, so password managers leave it alone */
   -webkit-text-security: disc; text-security: disc;
 }
@@ -105,7 +105,8 @@ nav:has(#gate:not([hidden])) .credit{display:none}
 
 @media(max-width:480px){
   nav:has(#gate:not([hidden])) {max-width:90vw;gap:10px}
-  #pw {width:7rem;font-size:16px}
+  #gate {--field-width:7rem}
+  #pw {font-size:16px}
   .half {padding-bottom:max(4vh,env(safe-area-inset-bottom))}
 }
 </style>
