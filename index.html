@@ -6,101 +6,32 @@
 <title>Joe · joet.uk</title>
 <meta name="description" content="Joe. Photos, videos, and words.">
 <link rel="canonical" href="https://joet.uk/">
-<meta name="theme-color" content="#173a2e">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joet.uk/">
 <meta property="og:site_name" content="joet.uk">
 <meta property="og:title" content="Joe">
 <meta property="og:description" content="Photos, videos, and words.">
-<meta property="og:image" content="https://joet.uk/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="hello. i'm joe, on a dark green background">
+<meta property="og:image" content="https://joet.uk/st-pauls-1920.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1301">
+<meta property="og:image:alt" content="St Paul’s Cathedral, London at night">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/favicon.png?v=lens2">
 <link rel="shortcut icon" href="/favicon.ico?v=lens2">
 <link rel="apple-touch-icon" href="/favicon.png?v=lens2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500&display=swap" rel="stylesheet">
 <style>
-/* Registered so the hue values can animate smoothly */
-@property --hc { syntax: "<number>"; inherits: true; initial-value: 210; }
-@property --hd { syntax: "<number>"; inherits: true; initial-value: 210; }
-
-:root {
-  --ink: #15171a;
-  --ink-soft: #464c53;
-  --paper: #f6f7f8;
-  --wash: 88%;
-  --wash-s: 55%;
-  --font: "Manrope", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #eef0f2;
-    --ink-soft: #c4cad0;
-    --paper: #0f1113;
-    --wash: 16%;
-    --wash-s: 45%;
-  }
-}
-* { box-sizing: border-box; margin: 0; }
-html, body { height: 100%; }
-body {
-  font-family: var(--font);
-  color: var(--ink);
-  background: var(--paper);
-  overflow: hidden;
-  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
-}
-
-/* One continuous wash, blending from Cambridge's colour to Dallas's */
-.halves {
-  position: fixed; inset: 0; display: grid; grid-template-columns: 1fr 1fr;
-  --hc: 210; --hd: 210;
-  background: linear-gradient(90deg,
-    hsl(var(--hc) var(--wash-s) var(--wash)) 10%,
-    hsl(var(--hd) var(--wash-s) var(--wash)) 90%);
-  background: linear-gradient(90deg in oklab,
-    hsl(var(--hc) var(--wash-s) var(--wash)) 10%,
-    hsl(var(--hd) var(--wash-s) var(--wash)) 90%);
-  transition: --hc 1.4s ease, --hd 1.4s ease;
-}
-.half {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  padding: clamp(20px, 4vw, 56px);
-}
-.half.right { justify-content: flex-end; text-align: right; }
-
-/* Soft light that follows the cursor */
-.glow {
-  position: fixed; inset: 0; pointer-events: none;
-  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 40%), rgba(255,255,255,.35), transparent 70%);
-  mix-blend-mode: soft-light;
-}
-@media (prefers-color-scheme: dark) { .glow { background: radial-gradient(420px circle at var(--x, 50%) var(--y, 40%), rgba(255,255,255,.12), transparent 70%); } }
-
-/* Centre */
-main {
-  position: fixed; inset: 0;
-  display: grid; place-content: center; justify-items: center;
-  text-align: center; gap: 1.6rem;
-  padding: 0 20px;
-  pointer-events: none;
-}
-main > * { pointer-events: auto; }
-h1 {
-  font-weight: 200;
-  font-size: clamp(4.5rem, 17vw, 13rem);
-  letter-spacing: -0.05em;
-  line-height: .9;
-}
-h1 { margin-bottom: -.4rem; }
-.sub { color: var(--ink-soft); font-size: clamp(1rem, 2.2vw, 1.15rem); line-height: 1.5; }
-.sub strong { color: var(--ink); font-weight: 500; }
+@font-face {font-family:Manrope;src:url(/blog/assets/manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+* {box-sizing:border-box;margin:0;padding:0}
+.halves {position:fixed;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.half {display:flex;align-items:flex-end}
+.half.right {justify-content:flex-end;text-align:right}
+button.temp {all:unset;cursor:pointer;padding:7px 4px;margin:-7px -4px}
+button.temp:focus-visible {outline:2px solid white}
+button.temp:hover {text-decoration:underline}
+main {position:fixed;display:grid;place-content:center;justify-items:start;pointer-events:none}
+main > * {pointer-events:auto}
+.sub {color:var(--ink-soft);line-height:1.5}
 nav { display: flex; gap: clamp(1.25rem, 4vw, 2.75rem); flex-wrap: wrap; justify-content: center; align-items: baseline; margin-top: .4rem; }
 nav a {
   display: inline-flex; align-items: center; gap: .4em;
@@ -137,60 +68,58 @@ nav a.ext:hover svg, nav a.ext:focus-visible svg { transform: translate(2px, -2p
 @keyframes nudge { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 @media (prefers-reduced-motion: reduce) { #pw.bad { animation: none; } }
 
-/* Weather readout */
-.city { font-size: .95rem; color: var(--ink-soft); }
-button.temp {
-  all: unset; cursor: pointer; display: block;
-  font-weight: 200; font-size: clamp(2.4rem, 6vw, 4.5rem);
-  letter-spacing: -0.04em; line-height: 1.05; color: var(--ink);
-}
-button.temp:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
-.clock { font-size: .9rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-/* "tap for °F" hint: shows on hover/focus, always on touch screens */
-.hint { font-size: .8rem; color: var(--ink-soft); opacity: 0; transition: opacity .25s ease; margin-top: .15rem;
-  cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
-  /* a bit of padding so the small text is easy to hit with a thumb */
-  padding: 6px 0; margin-bottom: -6px; }
-.half:hover .hint, .half:focus-within .hint { opacity: 1; }
-@media (hover: none) { .hint { opacity: .85; } }
+body{--ink:white;--ink-soft:#dedede;background:black;color:white;font-family:Manrope,sans-serif}
+.photo{position:fixed;right:0;top:0;width:min(100%,147.57vh);height:100%;object-fit:contain;object-position:right center;mask-image:linear-gradient(90deg,transparent 0%,black 20%,black 96%,transparent)}
 
-/* The comparison sits down with the weather, between the two cities */
-.verdict {
-  position: fixed; left: 50%; transform: translateX(-50%);
-  bottom: calc(clamp(20px, 4vw, 56px) + env(safe-area-inset-bottom, 0px));
-  color: var(--ink-soft); font-size: .95rem; min-height: 1.4em; white-space: nowrap;
-  pointer-events: none;
-}
+.halves{background:linear-gradient(90deg,#000b,transparent 53%),linear-gradient(0deg,#000d,transparent 18%)}
 
-/* One load moment: the page eases in */
-.halves, main { animation: in 1.2s ease both; }
-@keyframes in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .halves, main { animation: none; }
-  .halves { transition: none; }
-  nav a { transition: none; }
-}
+main{inset:0 auto 9% 6%;padding:0;justify-items:start;text-align:left;gap:20px}
+h1{font-size:clamp(54px,7vw,112px);font-weight:300}
+.sub{font-size:clamp(14px,1.25vw,19px)}
+nav{gap:22px;justify-content:start}nav a{font-size:14px;font-weight:400}
+.half{padding:3vw 6vw}.city,button.temp,.clock{font-size:13px;display:inline-block;font-weight:400;letter-spacing:0}
+button.temp{margin-left:6px}.clock{display:block;font-size:11px;opacity:.75}
 
-/* Small screens: keep the two halves side by side, temps at the bottom */
-@media (max-width: 640px) {
-  .half { padding: 20px 18px calc(28px + env(safe-area-inset-bottom, 0px)); }
-  h1 { font-size: clamp(4rem, 22vw, 7rem); }
-  button.temp { font-size: clamp(2rem, 11vw, 3rem); }
-  .city, .clock { font-size: .85rem; }
-  /* not enough room between the corners, so lift it above them */
-  .verdict { bottom: calc(150px + env(safe-area-inset-bottom, 0px)); font-size: .9rem; }
+@media(max-aspect-ratio: 3/2){
+.photo{object-fit:cover;object-position:35% top;mask-image:none}
+main{top:10%;bottom:auto}
+}
+@media(max-aspect-ratio: 1/1){
+.photo{top:29%;height:71%;mask-image:linear-gradient(transparent,black 2%);object-position:center top}
+main{top:5%;left:7%;gap:13px;max-width:90%}
+h1{font-size:min(14vw,7vh)}nav{margin:0}
+.halves{background:linear-gradient(0deg,#000e,transparent 15%)}
+.half{padding:0 7vw 4vh}
+}
+@media(max-height:520px){main{gap:10px;top:6%;bottom:auto}h1{font-size:40px}nav{gap:12px}}
+h1{font:normal 500 clamp(36px,min(4vw,6vh),60px)/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.015em;margin:0}
+main{gap:14px}
+@media(max-height:520px){h1{font-size:38px}}
+
+nav{position:relative}
+.credit{position:absolute;top:calc(100% + 15px);left:0;width:max-content;font:400 11px/1.5 Manrope,sans-serif;letter-spacing:.01em;color:#aaa}
+nav:has(#gate:not([hidden])) .credit{display:none}
+@media(max-height:740px){.credit{top:calc(100% + 6px)}}
+.credit .place{display:block;color:#ccc;line-height:1.7}
+@media(max-aspect-ratio:1/1) and (max-height:740px){main{top:3%;gap:9px}}
+
+@media(max-width:480px){
+  nav:has(#gate:not([hidden])) {max-width:90vw;gap:10px}
+  #pw {width:7rem;font-size:16px}
+  .half {padding-bottom:max(4vh,env(safe-area-inset-bottom))}
 }
 </style>
 </head>
 <body>
-
+<img class="photo" src="/st-pauls-1920.jpg" srcset="/st-pauls-1920.jpg 1920w, /st-pauls-3840.jpg 3840w"
+     sizes="(max-aspect-ratio: 1/1) 105vh, (max-aspect-ratio: 3/2) 148vh, 147.57vh"
+     alt="St Paul’s Cathedral illuminated above rooftop silhouettes at night" fetchpriority="high">
 <div class="halves" id="halves" aria-hidden="false">
   <section class="half" id="cam" aria-label="Cambridge weather">
     <div>
       <div class="city">Cambridge</div>
       <button class="temp" data-unit-toggle aria-label="Cambridge temperature, tap to change units" title="Tap to switch °C / °F">--</button>
       <div class="clock" id="cam-clock"></div>
-      <div class="hint" data-unit-toggle aria-hidden="true"></div>
     </div>
   </section>
   <section class="half right" id="dal" aria-label="Dallas weather">
@@ -198,41 +127,31 @@ button.temp:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; 
       <div class="city">Dallas</div>
       <button class="temp" data-unit-toggle aria-label="Dallas temperature, tap to change units" title="Tap to switch °C / °F">--</button>
       <div class="clock" id="dal-clock"></div>
-      <div class="hint" data-unit-toggle aria-hidden="true"></div>
     </div>
   </section>
 </div>
-<div class="glow" id="glow"></div>
 
 <main>
-  <h1>hello.</h1>
-  <p class="sub">i'm <strong>joe</strong>. photos, videos, and words.</p>
+  <h1>Joe</h1>
+  <p class="sub">photos, videos, and words.</p>
   <nav>
     <a class="ext" href="https://instagram.com/importedlens" target="_blank" rel="noopener">instagram<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
     <a class="ext" href="https://www.youtube.com/@importedlens" target="_blank" rel="noopener">youtube<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
     <a href="#" id="blog" role="button" title="Password protected" aria-label="blog (password protected)">blog<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></a>
     <form id="gate" hidden autocomplete="off"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><input id="pw" type="text" name="blog-gate" placeholder="password" aria-label="Blog password" aria-describedby="gate-hint" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore="true" data-form-type="other"><span id="gate-hint">Hint: my dog’s name.</span></form>
-  </nav>
-  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <span class="credit"><span class="place">St Paul’s Cathedral, London</span> Photographed by me · <time datetime="2026-12">December 2026</time></span></nav>
 </main>
 
 <script>
 (function () {
   var cities = {
-    cam: { lat: 52.2053, lon: 0.1218, tz: "Europe/London", name: "Cambridge", c: null, prop: "--hc" },
-    dal: { lat: 32.7767, lon: -96.797, tz: "America/Chicago", name: "Dallas", c: null, prop: "--hd" }
+    cam: { lat: 52.2053, lon: 0.1218, tz: "Europe/London", name: "Cambridge", c: null },
+    dal: { lat: 32.7767, lon: -96.797, tz: "America/Chicago", name: "Dallas", c: null }
   };
   var useF = false;
   try { useF = localStorage.getItem("unit") === "F"; } catch (e) {}
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var halves = document.getElementById("halves");
-
-  // Cold is blue, mild is green-teal, hot is amber
-  function hueFor(c) {
-    var t = Math.max(-5, Math.min(40, c));
-    return Math.round(215 - ((t + 5) / 45) * 185);
-  }
   function show(c) {
     return Math.round(useF ? c * 9 / 5 + 32 : c) + "\u00B0" + (useF ? "F" : "C");
   }
@@ -246,23 +165,11 @@ button.temp:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; 
       if (p < 1) requestAnimationFrame(step);
     })(start);
   }
-  function verdict() {
-    var a = cities.cam.c, b = cities.dal.c, el = document.getElementById("verdict");
-    if (a == null || b == null) return;
-    var d = Math.abs(a - b), diff = useF ? Math.round(d * 9 / 5) : Math.round(d);
-    var u = "\u00B0" + (useF ? "F" : "C");
-    if (Math.round(d) === 0) { el.textContent = "Dead level."; return; }
-    el.textContent = (b > a ? "Dallas" : "Cambridge") + " is " + diff + u + " warmer.";
-  }
-  function hints() {
-    document.querySelectorAll(".hint").forEach(function (h) {
-      h.textContent = "tap for °" + (useF ? "C" : "F");
-    });
-  }
   function render(key, animate) {
     var city = cities[key]; if (city.c == null) return;
-    halves.style.setProperty(city.prop, hueFor(city.c));
     var btn = document.getElementById(key).querySelector(".temp");
+    btn.title = "Tap to switch to °" + (useF ? "C" : "F");
+    btn.setAttribute("aria-label", city.name + " " + show(city.c) + ". " + btn.title);
     if (animate) countUp(btn, city.c); else btn.textContent = show(city.c);
   }
   function load(key) {
@@ -271,7 +178,6 @@ button.temp:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; 
     fetch(url).then(function (r) { return r.json(); }).then(function (j) {
       c.c = j.current.temperature_2m;
       render(key, true);
-      verdict();
     }).catch(function () {});
   }
   function clocks() {
@@ -285,15 +191,8 @@ button.temp:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; 
     b.addEventListener("click", function () {
       useF = !useF;
       try { localStorage.setItem("unit", useF ? "F" : "C"); } catch (e) {}
-      render("cam", false); render("dal", false); verdict(); hints();
+      render("cam", false); render("dal", false);
     });
-  });
-  hints();
-
-  var glow = document.getElementById("glow");
-  window.addEventListener("pointermove", function (e) {
-    glow.style.setProperty("--x", e.clientX + "px");
-    glow.style.setProperty("--y", e.clientY + "px");
   });
 
   // Blog link, behind a password (a light gate, not real security)
