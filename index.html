@@ -120,7 +120,8 @@ nav a:hover svg, nav a:focus-visible svg { opacity: 1; }
 nav a.ext:hover svg, nav a.ext:focus-visible svg { transform: translate(2px, -2px); }
 
 /* Password field for the blog link */
-#gate { display: inline-flex; align-items: center; gap: .4em; }
+#gate { display: inline-flex; align-items: center; gap: .4em; position: relative; }
+#gate-hint { position: absolute; top: 100%; left: 0; width: 100%; margin-top: .35rem; text-align: center; font-size: .72rem; line-height: 1.35; color: var(--ink-soft); pointer-events: none; }
 #gate[hidden] { display: none; }
 #gate svg { color: var(--ink-soft); }
 #pw {
@@ -210,7 +211,7 @@ button.temp:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; 
     <a class="ext" href="https://instagram.com/importedlens" target="_blank" rel="noopener">instagram<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
     <a class="ext" href="https://www.youtube.com/@importedlens" target="_blank" rel="noopener">youtube<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
     <a href="#" id="blog" role="button" title="Password protected" aria-label="blog (password protected)">blog<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></a>
-    <form id="gate" hidden autocomplete="off"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><input id="pw" type="text" name="blog-gate" placeholder="password" aria-label="Blog password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore="true" data-form-type="other"></form>
+    <form id="gate" hidden autocomplete="off"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><input id="pw" type="text" name="blog-gate" placeholder="password" aria-label="Blog password" aria-describedby="gate-hint" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore="true" data-form-type="other"><span id="gate-hint">Hint: my dog’s name.</span></form>
   </nav>
   <p class="verdict" id="verdict" aria-live="polite"></p>
 </main>
